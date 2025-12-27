@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Analyzer - AI RAG</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Log Analyzer AI</h1>
+            <p>Advanced AI-powered log file analysis using RAG</p>
+        </div>
+
+        <div class="content">
+            <!-- Upload Section -->
+            <div class="section upload-section">
+                <h2>Upload & Analyze</h2>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📁</div>
+                    <p>Drag and drop your file here or click to browse</p>
+                    <p class="upload-hint">Supports: .log, .txt, .pdf, .xml, .json, .docx</p>
+                    <input type="file" id="fileInput" class="file-input" accept=".log,.txt,.pdf,.xml,.json,.docx" />
+                </div>
+                <div id="fileName" class="file-name"></div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab-button active" data-tab="analyze">Auto Analyze</button>
+                <button class="tab-button" data-tab="query">Custom Query</button>
+            </div>
+
+            <!-- Analyze Tab -->
+            <div id="analyze" class="tab-content active">
+                <div class="section">
+                    <button id="analyzeBtn" class="btn btn-primary" disabled>
+                        🔍 Analyze File
+                    </button>
+                </div>
+
+                <div id="analysisResults" class="section results" style="display: none;">
+                    <h3>Analysis Results</h3>
+                    
+                    <div class="result-section">
+                        <h4>📝 Summary</h4>
+                        <div id="summaryContent" class="result-content"></div>
+                    </div>
+
+                    <div class="result-section">
+                        <h4>⚠️ Issues & Errors</h4>
+                        <div id="issuesContent" class="result-content"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Query Tab -->
+            <div id="query" class="tab-content">
+                <div class="section">
+                    <label for="questionInput">Ask a question about your file:</label>
+                    <textarea 
+                        id="questionInput" 
+                        placeholder="E.g., What are the main errors in this log file?" 
+                        rows="3"
+                        disabled
+                    ></textarea>
+                    <button id="queryBtn" class="btn btn-primary" disabled>
+                        💬 Get Answer
+                    </button>
+                </div>
+
+                <div id="queryResults" class="section results" style="display: none;">
+                    <h3>Query Results</h3>
+                    
+                    <div class="result-section">
+                        <h4>❓ Question</h4>
+                        <div id="questionContent" class="result-content"></div>
+                    </div>
+
+                    <div class="result-section">
+                        <h4>✅ Answer</h4>
+                        <div id="answerContent" class="result-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+            <div class="spinner"></div>
+            <p>Processing your file...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+        <!-- Success Message -->
+        <div id="successMessage" class="success-message" style="display: none;"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
